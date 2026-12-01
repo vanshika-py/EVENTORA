@@ -2,13 +2,19 @@ const cors = require('cors');
 const dotenv = require('dotenv')
 const express = require('express');
 const mongoose = require('mongoose')
+const authRoutes = require('./routes/auth');
 
 dotenv.config();
 
+
 const app = express();
+app.use(cors());
+
+//Routes//
+app.use('/routes/auth', authRoutes);
 
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5400;
 
 app.listen(PORT, () =>{
     console.log(`server is running on ${PORT}`)
@@ -16,11 +22,15 @@ app.listen(PORT, () =>{
 
 
 
-  mongoose.connect(process.env.MONGODB_URI, {
-   
-.then(() => {
-    console.log('Connected to MongoDB');
-})
-.catch((error) => {
-    console.error('Error connecting to MongoDB:', error);
-});
+const connectDB = () => {
+    mongoose.connect(process.env.MONGO_URI)
+        .then(() => {
+            console.log('MongoDB Connected Successfully');
+        })
+        .catch((error) => {
+            console.log('MongoDB Connection Failed:', error.message);
+            
+        });
+};
+
+connectDB();
