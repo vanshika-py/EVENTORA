@@ -12,6 +12,7 @@ app.use(cors());
 
 //Routes//
 app.use('/routes/auth', authRoutes);
+app.use(express.json());
 
 
 const PORT = process.env.PORT || 5400;
