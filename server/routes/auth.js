@@ -5,3 +5,5 @@ const {registerUser, loginUser, verifyOtp} = require('../controllers/authContoll
 router.post('/register', registerUser);
 router.post('/login', loginUser);
 router.post('/verify-otp', verifyOtp);
+
+module.exports = router;
