@@ -9,10 +9,9 @@ dotenv.config();
 
 const app = express();
 app.use(cors());
-
+app.use(express.json());
 //Routes//
 app.use('/routes/auth', authRoutes);
-app.use(express.json());
 
 
 const PORT = process.env.PORT || 5400;

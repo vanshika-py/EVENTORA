@@ -1,4 +1,6 @@
 const User = require('../models/user');
+const OTP = require('../models/otp');
+const {sendOtpEmail} = require('../utils/email');
 
 //Register User
 
