@@ -26,7 +26,8 @@ await OTP.create(email, otp, action:'account_verification');
 await sendOTPEmail(email, otp, 'account_verification');
 
 res.status(201).json({
-    message: 'User registered successfully. Please Check your Email for otp to verify'
+    message: 'User registered successfully. Please Check your Email for otp to verify',
+    mail: user.email
 })
     }
     catch {
