@@ -16,17 +16,18 @@ exports.registerUser = async (req,res) => {
     const hashedPassword = await bcrypt.hash(password, salt);
 
      
-
     try {
-        const user = new User({name, email, password: hashedPassword});
-        await user.save();
-        res.status(201).json({message: 'User Registered successfully'});
-    
+        const user = new User.create({name, email, password: hashedPassword});
+        
 
 const otp = Math.floor(10000 + Math.random() * 90000).toString();
 console.log(`OTP for ${email}: ${otp}`);
+await OTP.create(email, otp, action:'account_verification');
+await sendOTPEmail(email, otp, 'account_verification');
 
-
+res.status(201).json({
+    message: 'User registered successfully. Please Check your Email for otp to verify'
+})
     }
     catch {
         res.status(400).json({error: error.message});
